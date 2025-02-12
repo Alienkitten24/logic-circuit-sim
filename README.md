@@ -114,9 +114,49 @@ To test the method, you can call the `xor` function in the `main` function.
 
 ## Task 5: Support changing input values (Bonus 20 pts)
 
-In this task, we will create a new struct called `Circuit`. It should include a map of `Nodes` (keys are node names) and a slice of `Gates`. The `Circuit` struct should have a method called `SetInput` that takes a node name and a slice value as input. We can assume that all value slices have the same length. We consider the slices of values defined the input to the circuit in each cycle.
+In this task, we will create a new struct called `Circuit`. We can do it in the `circuit.go` file (not created). It should include a map of `Nodes` (keys are node names) and a slice of `Gates`. You can define `AddNode` and `AddGate` methods to add a node and a gate to the circuit. Make sure to call the `ConnectInput` and `ConnectOutput` methods of the gates before adding them to the circuit.
 
-The `Circuit` struct should also have a method called `Evaluate`. In the evaluate method, we should print the output value of each `Node` in the circuit for each cycle.
+The `Circuit` struct should have a method called `SetInput` that takes a node name and a slice of boolean values as input argument. Each value is used to set the value of the corresponding input node for each cycle. For example, the following code sets the value of the input node named "A" to 0 and 1 for the first and second cycles, respectively.
+
+```go
+circuit.SetInput("A", []bool{false, true})
+```
+
+The `SetInput` method should be called once for each input node before the `Evaluate` method (to be introduced) of the circuit is called. We can assume that all value slices have the same length. 
+
+The `Circuit` struct should also have a method called `Evaluate`. In the evaluate method, we should print the output value of each `Node` in the circuit for each cycle, as the following example:
+
+```
+Cycle 0:
+   A: 0
+   B: 1
+   C: 1
+Cycle 1:
+   A: 1
+   B: 0
+   C: 0
+```
+
+To test this method, implement an method called `xorWithCircuit` in the `main.go` file. The method should create a circuit that computes the XOR of two input bits using AND, OR, and NOT gates. It should provide 4 sets of input values like the following:
+
+```
+Cycle 0:
+   A: 0
+   B: 0
+Cycle 1:
+   A: 0
+   B: 1
+Cycle 2:
+   A: 1
+   B: 0
+Cycle 3:
+   A: 1
+   B: 1
+```
+
+Finally, in the `xorWithCircuit` function, call the `Evaluate` method of the circuit to print the output values for each cycle.
+
+
 
 ## Task 6: Generate a circuit graph (Bonus 80 pts)
 
@@ -130,10 +170,4 @@ In this task, we should add a `DrawCircuit` method to the `Circuit` struct. The 
    +---+
 ```
 
-
-
-
-
-
-
-
+You can reuse the XOR circuit from the previous task to test the `DrawCircuit` method. To test it, create a new method called `xorWithCircuitGraph` in the `main.go` file. The method should create a circuit that computes the XOR of two input bits using AND, OR, and NOT gates. We do not need to provide input nor evaluate the circuit. Just call the `DrawCircuit` method to print the circuit graph to the console. I will leave out the detailed design and layout of the circuit graph to you.
