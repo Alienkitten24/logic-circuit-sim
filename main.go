@@ -6,7 +6,7 @@ func xor() {
 	/*
 	XOR Gate Circuit with labeled Nodes
 	
-                            o---o
+	                        o---o
 	A---+-------------------|   |
 	    |       o---o       |AND|-E-+
 	    |   +---|NOT|-C-----|   |   |   o---o
@@ -14,9 +14,9 @@ func xor() {
 	    |   |                           |OR	|-G----
 	    |   |   o---o       o---o   +---|   |
 	    +-------|NOT|-D-----|   |   |   o---o
-                o---o       |AND|-F-+
+	            o---o       |AND|-F-+
 	B-------+---------------|   |
-                            o---o
+	                        o---o
 			
 	*/
 
